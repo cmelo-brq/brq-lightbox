@@ -1,0 +1,14 @@
+{
+  "name": "brq-lightbox",
+  "private": true,
+  "description": "Leitor de bases do BRQ Software X-Ray e do BRQ Knowledge Builder. Site estático: HTML5 + Tailwind CSS + JavaScript puro.",
+  "scripts": {
+    "build": "tailwindcss -i src/tailwind.css -o assets/css/app.css --minify",
+    "watch": "tailwindcss -i src/tailwind.css -o assets/css/app.css --watch",
+    "dev": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BRQ Lightbox · Leia bases X-Ray e Knowledge Builder no navegador</title>
+  <meta name="description" content="Arraste a pasta ou o .zip de uma base do BRQ Software X-Ray ou do BRQ Knowledge Builder e navegue por módulos, regras, fontes, evidências e diagramas. Tudo roda no navegador: nada é enviado.">
+  <link rel="canonical" href="https://cmelo-brq.github.io/brq-lightbox/">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph: cartão ao colar o link (LinkedIn, WhatsApp, Teams, Slack) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BRQ Lightbox">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://cmelo-brq.github.io/brq-lightbox/">
+  <meta property="og:title" content="BRQ Lightbox · Leia a base, confira a prova">
+  <meta property="og:description" content="Abra uma base do X-Ray ou do Knowledge Builder no navegador e clique em qualquer ID para ver a prova ao lado. Nada é enviado.">
+  <meta property="og:image" content="https://cmelo-brq.github.io/brq-lightbox/assets/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BRQ Lightbox: leia a base, confira a prova.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BRQ Lightbox · Leia a base, confira a prova">
+  <meta name="twitter:description" content="Abra uma base do X-Ray ou do Knowledge Builder no navegador. Nada é enviado.">
+  <meta name="twitter:image" content="https://cmelo-brq.github.io/brq-lightbox/assets/img/og-image.png">
+
+  <link rel="preload" href="assets/fonts/aspekta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-mono-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-brq" viewBox="164 98 1239 702">
+    <path fill="currentColor" d="M649.4 438.39H649.18V648.36C649.18 652.56 652.58 655.96 656.78 655.96H746.73C750.93 655.96 754.33 652.56 754.33 648.36V344.91H846.52C850.72 344.91 854.12 341.51 854.12 337.31V249.93C854.12 245.57 850.550 242.15 846.19 242.32C739.57 246.38 653.85 331.88 649.38 438.4L649.4 438.39Z"/>
+    <path fill="currentColor" d="M373.63 242.41H268.15V106.43C268.15 102.23 264.75 98.83 260.55 98.83H172.06C167.86 98.83 164.46 102.23 164.46 106.43V146.42C164.46 259.21 255.57 345.15 368.21 345.77L408.15 345.79H418.53C450.03 345.79 475.56 371.33 475.56 402.82V494.76C475.56 526.26 450.02 551.79 418.53 551.79H326.66C295.16 551.79 269.63 526.25 269.63 494.76V379.29C269.63 375.09 266.23 371.69 262.03 371.69H172.08C167.88 371.69 164.48 375.09 164.48 379.29V451.58C164.48 569.53 267.7 664.26 387.34 656.51C486.76 650.07 566.27 571.070 577.63 472.09C591.9 347.79 495.09 242.4 373.66 242.4L373.63 242.41Z"/>
+    <path fill="currentColor" d="M1096.41 656.02H1201.89V792C1201.89 796.2 1205.29 799.6 1209.49 799.6H1297.98C1302.18 799.6 1305.58 796.2 1305.58 792V752.01C1305.58 571.91 1214.47 553.28 1101.83 552.66L1061.89 552.64H1051.51C1020.01 552.64 994.48 527.1 994.48 495.61V403.67C994.48 372.17 1020.02 346.64 1051.51 346.64H1143.38C1174.88 346.64 1200.41 372.18 1200.41 403.67V519.73C1200.41 523.93 1203.81 527.33 1208.01 527.33H1297.96C1302.16 527.33 1305.56 523.93 1305.56 519.73V446.85C1305.56 328.9 1202.34 234.17 1082.7 241.92C983.28 248.36 903.77 327.36 892.41 426.34C878.14 550.64 974.95 656.03 1096.38 656.03L1096.41 656.02Z"/>
+    <path fill="currentColor" d="M1356.53 289.03C1347.5 289.03 1339.41 287.07 1332.49 283.19C1325.5 279.28 1320 273.69 1316.15 266.57C1312.36 259.55 1310.43 251.25 1310.43 241.89C1310.43 232.53 1312.35 224.22 1316.14 217.14C1319.99 209.96 1325.49 204.34 1332.49 200.42C1339.41 196.55 1347.49 194.58 1356.53 194.58C1365.57 194.58 1373.47 196.54 1380.39 200.42C1387.4 204.34 1392.89 209.97 1396.74 217.14C1400.53 224.22 1402.45 232.54 1402.45 241.89C1402.45 251.24 1400.53 259.54 1396.73 266.57C1392.89 273.68 1387.39 279.27 1380.39 283.19C1373.47 287.06 1365.44 289.03 1356.53 289.03ZM1356.53 203.18C1348.98 203.18 1342.31 204.78 1336.68 207.92C1331.06 211.07 1326.82 215.41 1323.71 221.21C1320.6 227.02 1319.02 233.99 1319.02 241.9C1319.02 249.81 1320.6 256.74 1323.71 262.49C1326.81 268.23 1331.06 272.55 1336.68 275.7C1342.3 278.85 1348.98 280.44 1356.53 280.44C1364.08 280.44 1370.57 278.84 1376.2 275.7C1381.83 272.55 1386.08 268.23 1389.17 262.49C1392.28 256.73 1393.86 249.8 1393.86 241.9C1393.86 234 1392.28 227.02 1389.16 221.21C1386.06 215.42 1381.82 211.08 1376.19 207.93C1370.56 204.78 1363.94 203.19 1356.52 203.19L1356.53 203.18Z"/>
+    <path fill="currentColor" d="M1338.15 226.81V223.86V224.04V217.1H1347.51V265.83H1338.15V226.81Z"/>
+    <path fill="currentColor" d="M1344.74 240.34L1356.53 239.65C1359.77 239.54 1362.17 238.87 1363.73 237.65C1365.29 236.44 1366.07 234.68 1366.07 232.36C1366.07 230.04 1365.29 228.34 1363.73 227.24C1362.17 226.14 1359.77 225.59 1356.53 225.59H1344.91L1346.82 217.09H1356.53C1362.77 217.09 1367.57 218.39 1370.93 220.99C1374.28 223.59 1375.96 227.32 1375.96 232.18C1375.96 237.04 1374.28 240.48 1370.93 243.19C1367.58 245.91 1362.78 247.44 1356.53 247.79L1344.74 248.48V240.33V240.34Z"/>
+    <path fill="currentColor" d="M1354.45 246.06L1363.82 244.67C1368.21 251.03 1372.2 258.08 1375.79 265.83H1365.21C1362.44 258.89 1358.85 252.3 1354.46 246.06H1354.45Z"/>
+  </symbol>
+  <symbol id="iso-esfera" viewBox="60 60 280 320">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M200 80 320 150v140l-120 70-120-70V150Z"/><path d="M200 80v280"/>
+      <path d="M80 220l120 70 120-70"/><path d="M80 150l120 70 120-70"/>
+      <path d="M140 115l60 35 60-35"/><path d="M140 325l60-35 60 35"/>
+    </g>
+  </symbol>
+</svg>
+
+<a href="#conteudo" class="mono sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-black">Pular para o conteúdo</a>
+
+<!-- ============================================================ Abertura (sem base carregada) -->
+<div id="abertura">
+  <header class="border-b border-white/18">
+    <div class="wrap flex min-h-[72px] items-center gap-6">
+      <a href="./" class="flex items-center gap-3.5 text-white" aria-label="BRQ Lightbox, início">
+        <svg class="h-[26px] w-auto" viewBox="0 0 1239 702" role="img" aria-label="BRQ"><use href="#logo-brq"/></svg>
+        <span class="h-[22px] w-px bg-white/18" aria-hidden="true"></span>
+        <span class="mono text-gray-400">Lightbox</span>
+      </a>
+      <nav class="mono ml-auto flex items-center gap-6" aria-label="Links">
+        <a href="https://cmelo-brq.github.io/" class="hidden py-2 text-gray-400 transition-colors hover:text-white sm:inline">Ferramentas</a>
+        <a href="https://github.com/cmelo-brq/brq-lightbox" class="btn btn-line-light min-h-10 px-[18px] py-2.5 text-xs">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="wrap pt-12 lg:pt-20">
+    <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+      <div class="flex flex-col items-start gap-8">
+        <span class="tag border-[1.5px] border-white/40 py-[9px] text-white">BRQ Lightbox · Leitor de bases</span>
+        <h1 class="display text-[clamp(52px,7vw,104px)] leading-[0.94]">Leia a base. Confira a&nbsp;prova.</h1>
+        <p class="max-w-[46ch] text-[clamp(19px,1.6vw,22px)] text-gray-400">Abra uma base do <strong class="font-medium text-white">Software X-Ray</strong> ou do <strong class="font-medium text-white">Knowledge Builder</strong> no navegador. Clique em qualquer ID para ver a definição e o trecho que comprova, ao lado do texto.</p>
+        <p class="mono flex items-center gap-2.5 text-gray-400"><span class="inline-block size-2 rounded-full bg-verde" aria-hidden="true"></span>Nada é enviado: tudo roda no seu navegador</p>
+      </div>
+
+      <!-- Área de soltar -->
+      <section id="soltar" class="flex flex-col gap-6 rounded-lg border border-dashed border-white/40 p-7 transition-colors sm:p-10" aria-labelledby="soltar-titulo">
+        <svg class="iso size-16 text-white" viewBox="0 0 280 320" aria-hidden="true"><use href="#iso-esfera"/></svg>
+        <div>
+          <h2 id="soltar-titulo" class="display text-[clamp(28px,2.6vw,36px)] leading-tight">Arraste a pasta da base ou o .zip para cá.</h2>
+          <p class="mt-3 text-base text-gray-400">A pasta <code class="text-gray-300">xray-&lt;projeto&gt;</code> ou <code class="text-gray-300">kb-&lt;nome&gt;</code>, do jeito que a skill gerou. Também vale uma pasta acima, com várias bases dentro.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" class="btn btn-light cursor-pointer" data-acao="escolher-pasta">Escolher pasta</button>
+          <button type="button" class="btn btn-line-light cursor-pointer" data-acao="escolher-zip">Escolher .zip</button>
+        </div>
+        <div class="border-t border-white/18 pt-6">
+          <p class="mono text-gray-400">Sem uma base à mão? Abra um exemplo</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="button" class="btn btn-line-light cursor-pointer" data-exemplo="exemplos/xray-faturamento-x.zip"><span class="inline-block size-2.5 rounded-full bg-roxo-400" aria-hidden="true"></span>X-Ray · Faturamento-X</button>
+            <button type="button" class="btn btn-line-light cursor-pointer" data-exemplo="exemplos/kb-projeto-atlas.zip"><span class="inline-block size-2.5 rounded-full bg-verde" aria-hidden="true"></span>KB · Projeto Atlas</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <ol class="mt-16 grid border-t border-white/18 md:grid-cols-3 lg:mt-24" aria-label="Como funciona">
+      <li class="flex flex-col gap-1.5 py-6 md:pr-6">
+        <span class="mono text-gray-400">01 · Arraste</span>
+        <span class="display text-2xl leading-tight">A pasta ou o .zip</span>
+        <span class="text-base text-gray-400">Do jeito que a skill gerou. O app reconhece sozinho se é X-Ray ou Knowledge Builder.</span>
+      </li>
+      <li class="flex flex-col gap-1.5 border-t border-white/18 py-6 md:border-t-0 md:border-l md:px-6">
+        <span class="mono text-gray-400">02 · Navegue</span>
+        <span class="display text-2xl leading-tight">Painel, documentos e busca</span>
+        <span class="text-base text-gray-400">Os números da base, os documentos na ordem certa, diagramas desenhados e busca em tudo.</span>
+      </li>
+      <li class="flex flex-col gap-1.5 border-t border-white/18 py-6 md:border-t-0 md:border-l md:px-6">
+        <span class="mono text-gray-400">03 · Confira</span>
+        <span class="display text-2xl leading-tight">A prova ao lado</span>
+        <span class="text-base text-gray-400">Clique em RN-003, EVD-008 ou FNT-001 e veja a definição sem perder o ponto da leitura.</span>
+      </li>
+    </ol>
+  </main>
+
+  <footer class="wrap mt-16 pb-6">
+    <div class="mono grid items-center gap-4 border-t border-white/18 pt-5 text-gray-400 sm:grid-cols-[1fr_auto_1fr]">
+      <a href="https://cmelo-brq.github.io/" class="hover:text-white">Ferramentas para o Claude ↗</a>
+      <svg class="h-[26px] w-auto text-white" viewBox="0 0 1239 702" role="img" aria-label="BRQ"><use href="#logo-brq"/></svg>
+      <span class="sm:text-right">Bases do X-Ray e do Knowledge Builder</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================ Leitor (com base carregada) -->
+<div id="leitor" hidden>
+  <header class="sticky top-0 z-40 border-b border-white/18 bg-black text-white">
+    <div class="flex min-h-16 items-center gap-3 px-4 sm:gap-5 sm:px-6">
+      <button type="button" class="grid size-10 cursor-pointer place-items-center rounded-full border-[1.5px] border-white/40 lg:hidden" data-acao="menu" aria-label="Abrir a navegação" aria-controls="lateral" aria-expanded="false">
+        <svg viewBox="0 0 20 20" class="size-4" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a href="./" class="hidden items-center gap-3 sm:flex" aria-label="BRQ Lightbox, voltar ao início" data-acao="inicio">
+        <svg class="h-[22px] w-auto" viewBox="0 0 1239 702" role="img" aria-label="BRQ"><use href="#logo-brq"/></svg>
+        <span class="mono text-gray-400">Lightbox</span>
+      </a>
+      <span class="hidden h-[22px] w-px bg-white/18 sm:block" aria-hidden="true"></span>
+      <div class="flex min-w-0 items-center gap-2">
+        <label class="sr-only" for="selBase">Base</label>
+        <select id="selBase" class="seletor min-w-0 max-w-[40vw] md:max-w-[320px]"></select>
+        <label class="sr-only" for="selVersao">Versão</label>
+        <select id="selVersao" class="seletor" hidden></select>
+      </div>
+      <form id="formBusca" class="ml-auto flex min-w-0 items-center" role="search">
+        <label class="sr-only" for="busca">Buscar na base</label>
+        <input id="busca" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar ou ir para um ID   /" class="h-10 w-[38vw] min-w-0 rounded-full border-[1.5px] border-white/40 bg-transparent px-4 text-[15px] text-white placeholder:text-gray-600 focus:border-white focus:outline-none sm:w-[300px] xl:w-[380px]">
+      </form>
+      <button type="button" class="btn btn-line-light hidden min-h-10 cursor-pointer px-[18px] py-2.5 text-xs md:inline-flex" data-acao="trocar">Abrir outra base</button>
+    </div>
+  </header>
+
+  <div class="grid lg:grid-cols-[296px_minmax(0,1fr)]">
+    <aside id="lateral" class="fixed inset-y-0 left-0 z-50 w-[min(320px,86vw)] -translate-x-full overflow-y-auto border-r border-black/14 bg-gray-100 text-black transition-transform duration-200 lg:sticky lg:top-16 lg:z-auto lg:h-[calc(100vh-64px)] lg:w-auto lg:translate-x-0" aria-label="Navegação da base"></aside>
+    <main id="principal" class="min-h-[calc(100vh-64px)] min-w-0 bg-white text-black" tabindex="-1"></main>
+  </div>
+  <div id="veu" class="fixed inset-0 z-40 hidden bg-black/50" data-acao="fechar-tudo"></div>
+
+  <!-- Painel lateral com a definição de um ID -->
+  <aside id="gaveta" class="fixed inset-y-0 right-0 z-[60] flex w-full max-w-[600px] translate-x-full flex-col border-l border-black/14 bg-white text-black transition-transform duration-200" role="dialog" aria-modal="false" aria-labelledby="gaveta-titulo" aria-hidden="true" inert>
+    <div class="flex items-center gap-3 border-b border-black/14 px-5 py-3">
+      <button type="button" class="btn btn-line-dark min-h-9 cursor-pointer px-3.5 py-2 text-[11px]" data-acao="gaveta-voltar" hidden>← Voltar</button>
+      <span id="gaveta-tipo" class="mono text-gray-800"></span>
+      <button type="button" class="ml-auto grid size-9 cursor-pointer place-items-center rounded-full border-[1.5px] border-black/14 hover:border-black" data-acao="gaveta-fechar" aria-label="Fechar">
+        <svg viewBox="0 0 20 20" class="size-4" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
+      <h2 id="gaveta-titulo" class="display text-[clamp(26px,3vw,34px)] leading-tight"></h2>
+      <p id="gaveta-origem" class="mono mt-3 text-gray-800"></p>
+      <div id="gaveta-corpo" class="mt-6"></div>
+    </div>
+    <div class="border-t border-black/14 px-6 py-4 sm:px-8">
+      <button type="button" class="btn btn-dark cursor-pointer" data-acao="gaveta-abrir">Abrir no documento <span class="arr" aria-hidden="true">→</span></button>
+    </div>
+  </aside>
+</div>
+
+<!-- Arrastar sobre a página -->
+<div id="sobreposicao" class="pointer-events-none fixed inset-0 z-[80] hidden place-items-center bg-black/85 text-white">
+  <div class="rounded-xl border-2 border-dashed border-white/60 px-12 py-10 text-center">
+    <p class="display text-4xl">Solte para abrir a base</p>
+    <p class="mono mt-3 text-gray-400">Pasta ou .zip · nada é enviado</p>
+  </div>
+</div>
+
+<!-- Carregando e avisos -->
+<div id="carregando" class="fixed inset-0 z-[90] hidden place-items-center bg-black/70 text-white" role="status" aria-live="polite">
+  <p class="mono rounded-full border-[1.5px] border-white/40 bg-black px-6 py-3.5">Lendo a base…</p>
+</div>
+<div id="aviso" class="fixed bottom-5 left-1/2 z-[95] hidden max-w-[92vw] -translate-x-1/2 rounded-full bg-white px-6 py-3.5 text-[15px] text-black" role="alert"></div>
+
+<input id="inPasta" type="file" webkitdirectory directory multiple hidden>
+<input id="inZip" type="file" accept=".zip,application/zip" hidden>
+</body>
+</html>
