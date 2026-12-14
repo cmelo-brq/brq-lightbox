@@ -99,9 +99,17 @@ async function percorrer(entry, prefixo, saida) {
   }
 }
 
-// Exemplo hospedado junto com o app (exemplos/*.zip)
+// Exemplo hospedado junto com o app: exemplos/*.json (arquivos da base num JSON) ou exemplos/*.zip
 export async function lerExemplo(url) {
   const resp = await fetch(url);
   if (!resp.ok) throw new Error('Não consegui carregar o exemplo.');
-  return lerZip(await resp.blob(), url.split('/').pop());
+  if (!/\.json$/i.test(url)) return lerZip(await resp.blob(), url.split('/').pop());
+  const { arquivos = {} } = await resp.json();
+  const encoder = new TextEncoder();
+  return filtrar(Object.entries(arquivos).map(([path, a]) => {
+    const bytes = a.base64 != null
+      ? Uint8Array.from(atob(a.base64), (c) => c.charCodeAt(0))
+      : encoder.encode(a.texto || '');
+    return entradaDeBytes(limpar(path), bytes);
+  }));
 }

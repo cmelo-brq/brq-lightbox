@@ -61,3 +61,4 @@ Segue os contratos das skills (`references/estrutura-da-base.md` de cada uma):
 - **IDs:** definidos por um título que começa com o ID (`## RN-003 …`, `# TEM-001 — …`), pela linha de uma tabela
   cuja primeira coluna é `ID`, ou pelo campo `ids` do frontmatter (aceita faixas como `NUM-001..NUM-084`).
 - **Bases de exemplo:** `exemplos/` traz duas bases fictícias (Faturamento-X e Projeto Atlas) só para demonstração.
+  Os botões "Abra um exemplo" leem os `.json`; os `.zip` com o mesmo conteúdo servem para testar o arrastar e soltar.

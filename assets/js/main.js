@@ -201,6 +201,14 @@ function versaoAnterior() {
 }
 
 // ================================================================ rotas (hash)
+// Em alguns visualizadores (quadros isolados) o histórico é bloqueado: a navegação continua sem ele.
+function mudarHash(hash, substituir) {
+  try {
+    if (substituir) history.replaceState(null, '', hash);
+    else history.pushState(null, '', hash);
+  } catch { /* segue sem histórico */ }
+}
+
 function hashDe(v) {
   const enc = encodeURIComponent;
   if (v.tipo === 'doc') return `#/doc/${enc(v.rel)}${v.ancora ? `/${enc(v.ancora)}` : ''}`;
@@ -222,10 +230,7 @@ function vistaDoHash() {
 function navegar(vista, { substituir = false, rolar = true } = {}) {
   estado.vista = vista;
   const hash = hashDe(vista);
-  if (location.hash !== hash) {
-    if (substituir) history.replaceState(null, '', hash);
-    else history.pushState(null, '', hash);
-  }
+  if (location.hash !== hash) mudarHash(hash, substituir);
   desenharVista(rolar);
   fecharMenu();
 }
@@ -760,7 +765,7 @@ function ligarEventos() {
       navegar(JSON.parse(alvo.dataset.vista || alvo.dataset.vistaLink));
     } else if (alvo.dataset.ancora) {
       irParaAncora(alvo.dataset.ancora);
-      if (estado.vista.tipo === 'doc') history.replaceState(null, '', hashDe({ ...estado.vista, ancora: alvo.dataset.ancora }));
+      if (estado.vista.tipo === 'doc') mudarHash(hashDe({ ...estado.vista, ancora: alvo.dataset.ancora }), true);
     }
   });
 
